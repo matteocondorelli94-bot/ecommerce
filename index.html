@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LucePura - Candele Artigianali in Cera di Soia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { 
+            height: 100%;
+            width: 100%;
+        }
+        
+        /* PALETTE COLORI AURORA BOREALE - Verde-Azzurro Freddo */
+        :root {
+            --primary-gold: #1B7A7E;
+            --cream: #E8F4F6;
+            --terracotta: #0E9FA3;
+            --dark-brown: #1B5557;
+            --text: #2D2D2D;
+            --accent-light: #F0FBFC;
+            --shadow-soft: 0 12px 32px rgba(14, 159, 163, 0.15);
+            --shadow-hover: 0 16px 48px rgba(14, 159, 163, 0.25);
+            --accent-gold: #00BCC4;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif'; 
+            margin: 0; 
+            padding: 0; 
+            height: 100%;
+            width: 100%;
+            background-image: url('images/aurora_boreale_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        /* HEADER ELEGANTE CON AURORA */
+        header { 
+            background: transparent;
+            color: var(--accent-light);
+            padding: 60px 30px;
+            text-align: center;
+            border-bottom: 4px solid #00BCC4;
+            box-shadow: 0 8px 24px rgba(14, 159, 163, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            position: relative;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+        
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.8em;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 50%, #FFFFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.4));
+            transition: all 0.3s ease;
+        }
+        
+        .brand-name::before {
+            content: '';
+        }
+        
+        .brand-name::after {
+            content: '';
+        }
+        
+        header:hover .brand-name {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 50%, #FFFFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+        }
+        
+        .brand-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1em;
+            font-weight: 400;
+            letter-spacing: 2px;
+            opacity: 0.95;
+            font-style: italic;
+            color: rgba(255, 248, 240, 0.92);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+        
+        h1 { font-family: 'Playfair Display', serif; font-size: 1.8em; font-weight: 600; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 1.5em; font-weight: 600; color: var(--terracotta); }
+        h3 { font-family: 'Playfair Display', serif; font-size: 1.2em; color: var(--dark-brown); }
+        
+        .page-container { display: flex; height: 100vh; overflow: hidden; width: 100%; }
+        
+        /* SIDEBAR ELEGANTE CON CONTATTI */
+        .left-decoration { 
+            width: 140px;
+            background: linear-gradient(180deg, var(--cream) 0%, #F0E8DC 100%);
+            border-right: 2px solid var(--primary-gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 35px 20px;
+            gap: 0;
+            position: relative;
+            box-shadow: inset -2px 0 8px rgba(0,0,0,0.03);
+        }
+        
+        .contact-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 25px;
+            text-align: center;
+            padding: 0;
+            font-size: 0.8em;
+            width: 100%;
+        }
+        
+        .contact-item {
+            color: var(--terracotta);
+            line-height: 1.5;
+        }
+        
+        .contact-label {
+            font-weight: 600;
+            font-size: 0.85em;
+            margin-bottom: 6px;
+            color: var(--dark-brown);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .contact-value {
+            font-size: 0.75em;
+            word-break: break-word;
+            color: var(--text);
+            font-weight: 300;
+        }
+        
+        .contact-separator {
+            width: 25px;
+            height: 1px;
+            background: var(--primary-gold);
+            opacity: 0.5;
+        }
+        
+        .content { 
+            flex: 1; 
+            padding: 0; 
+            overflow: hidden;
+            background: transparent;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        main {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        /* SEZIONE TITOLO E CARRELLO */
+        .header-with-cart { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin: 35px 40px 0 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-gold);
+            gap: 20px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 9;
+        }
+        
+        .header-with-cart h2 { 
+            margin: 0;
+            flex: 1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 50%, #FFFFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.4));
+        }
+        
+        /* BOTTONI ELEGANTI */
+        button { 
+            background: linear-gradient(135deg, var(--terracotta) 0%, #8B5A43 100%);
+            color: var(--accent-light);
+            border: none; 
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(160, 100, 78, 0.2);
+            letter-spacing: 0.5px;
+        }
+        
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        button:active { transform: translateY(0); }
+        button:disabled { 
+            background: #C0C0C0;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-cart {
+            background: #2D5F6F;
+            padding: 12px 28px;
+            margin: 0 !important;
+            white-space: nowrap;
+            position: relative;
+            color: white;
+            border: 2px solid #00BCC4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #E74C3C;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75em;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            animation: badgePopIn 0.3s ease-out;
+        }
+        
+        @keyframes badgePopIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        
+        /* POPUP NOTIFICA AGGIUNTA CARRELLO */
+        .notification-popup {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: white;
+            border: 2px solid var(--primary-gold);
+            border-radius: 4px;
+            padding: 20px 25px;
+            box-shadow: 0 10px 40px rgba(90, 62, 53, 0.2);
+            max-width: 350px;
+            z-index: 9999;
+            animation: slideInRight 0.4s ease-out;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+        
+        .notification-popup.fadeOut {
+            animation: slideOutRight 0.4s ease-out forwards;
+        }
+        
+        .notification-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .notification-icon {
+            font-size: 1.5em;
+        }
+        
+        .notification-title {
+            font-weight: 700;
+            color: var(--dark-brown);
+            font-size: 0.95em;
+        }
+        
+        .notification-content {
+            color: var(--text);
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        
+        .notification-counter {
+            background: var(--cream);
+            border-left: 3px solid var(--primary-gold);
+            padding: 10px 12px;
+            border-radius: 2px;
+            font-weight: 600;
+            color: var(--terracotta);
+            text-align: center;
+        }
+        
+        /* SEZIONE ADS ELEGANTE */
+        .ads-section { 
+            background: rgba(14, 159, 163, 0.1);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(0, 188, 196, 0.3);
+            border-radius: 2px;
+            margin: 35px 40px;
+            padding: 40px;
+            text-align: center;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ads-section h3 { 
+            margin-top: 0;
+            color: var(--terracotta);
+            font-size: 1.1em;
+            margin-bottom: 12px;
+        }
+        
+        .ads-placeholder { 
+            font-size: 0.9em;
+            color: #AAA;
+        }
+        
+        /* GALLERIA PRODOTTI */
+        .gallery { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 30px;
+            justify-content: center;
+            padding: 40px;
+            background: transparent;
+            position: relative;
+            z-index: 2;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .product-card { 
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 2px;
+            padding: 0;
+            width: 300px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .product-card:hover { 
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-gold);
+        }
+        
+        .product-card img { 
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            margin-bottom: 0;
+        }
+        
+        .product-info { 
+            padding: 24px;
+        }
+        
+        .product-info h3 { 
+            font-size: 1.3em;
+            color: var(--dark-brown);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .profumo-text { 
+            font-style: italic;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .price { 
+            font-size: 1.7em;
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin: 12px 0;
+        }
+        
+        .in-stock { 
+            color: #7CB342;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .out-of-stock { 
+            color: #E53935;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        /* CONTROLLI QUANTITA */
+        .qty-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 16px;
+        }
+        
+        .qty-btn {
+            background: var(--primary-gold);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(160, 100, 78, 0.15);
+            padding: 0;
+        }
+        
+        .qty-btn:hover {
+            background: #C89860;
+            box-shadow: 0 4px 10px rgba(160, 100, 78, 0.25);
+        }
+        
+        .qty-display {
+            min-width: 50px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: var(--dark-brown);
+        }
+        
+        .btn-add-cart {
+            flex: 1;
+            padding: 10px 16px;
+            font-size: 0.9em;
+            margin: 0;
+        }
+        
+        /* ANIMAZIONI OTTIMIZZATE - Solo essenziali */
+        @keyframes fadeInUp {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .product-card {
+            animation: fadeInUp 0.3s ease-out;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+            backface-visibility: hidden;
+        }
+        
+        .product-card:hover .product-info h3 {
+            color: var(--primary-gold);
+        }
+        
+        .qty-btn, .btn-add-cart, .contact-item {
+            transition: all 0.2s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateX(4px);
+            color: var(--primary-gold);
+        }
+        
+        main { padding: 0; }
+        
+        /* RESPONSIVE MOBILE */
+        @media (max-width: 1024px) {
+            .page-container { flex-direction: column; }
+            .left-decoration { 
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 3px solid var(--primary-gold);
+                padding: 25px 20px;
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            .contact-section {
+                flex-direction: row;
+                justify-content: space-around;
+                width: 100%;
+                gap: 15px;
+            }
+            .contact-item {
+                flex: 1;
+            }
+            .content { min-height: auto; }
+            .gallery { gap: 20px; }
+            .product-card { width: 280px; }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 25px 20px;
+                margin: 15px 15px 8px 15px;
+            }
+            .brand-name {
+                font-size: 2em;
+                letter-spacing: 1px;
+            }
+            .brand-tagline {
+                font-size: 0.9em;
+            }
+            h2 {
+                font-size: 1.3em;
+            }
+            .header-with-cart {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+                margin: 20px 15px;
+            }
+            .btn-cart {
+                width: 100%;
+            }
+            .gallery {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 15px;
+            }
+            .product-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            .ads-section {
+                margin: 20px 15px;
+                padding: 25px;
+                min-height: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body { font-size: 14px; }
+            header {
+                padding: 20px 15px;
+                margin: 10px 10px 5px 10px;
+            }
+            .brand-name {
+                font-size: 1.6em;
+                letter-spacing: 0.5px;
+            }
+            h2 {
+                font-size: 1.1em;
+            }
+            .header-with-cart {
+                margin: 15px 10px;
+            }
+            .gallery {
+                padding: 15px 10px;
+            }
+            .product-card {
+                width: 100%;
+                padding: 12px;
+            }
+            .product-info {
+                padding: 16px;
+            }
+            .product-card img {
+                height: 180px;
+            }
+            .ads-section {
+                margin: 15px 10px;
+                padding: 20px 15px;
+                min-height: 180px;
+            }
+            .qty-controls {
+                flex-wrap: wrap;
+            }
+            .btn-add-cart {
+                width: 100%;
+                min-height: 40px;
+            }
+            .left-decoration {
+                padding: 15px 10px;
+            }
+            .contact-label {
+                font-size: 0.75em;
+            }
+            .contact-value {
+                font-size: 0.7em;
+            }
+        }
+        /* POPUP NEWSLETTER */
+        .newsletter-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .newsletter-popup.show {
+            display: flex;
+        }
+        
+        .newsletter-modal {
+            background: linear-gradient(135deg, var(--cream) 0%, #F5F0E8 100%);
+            padding: 50px 40px;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid var(--primary-gold);
+            animation: modalSlideIn 0.4s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .newsletter-modal h2 {
+            color: var(--terracotta);
+            margin-top: 0;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-modal p {
+            color: var(--text);
+            margin: 15px 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .newsletter-modal .highlight {
+            color: var(--primary-gold);
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .newsletter-form input {
+            padding: 12px 15px;
+            border: 2px solid var(--primary-gold);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95em;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px rgba(14, 159, 163, 0.1);
+        }
+        
+        .newsletter-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .newsletter-buttons button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-subscribe {
+            background: linear-gradient(135deg, var(--terracotta) 0%, #0E9FA3 100%);
+            color: white;
+        }
+        
+        .btn-subscribe:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 159, 163, 0.3);
+        }
+        
+        .btn-close-newsletter {
+            background: #E0E0E0;
+            color: var(--text);
+        }
+        
+        .btn-close-newsletter:hover {
+            background: #D0D0D0;
+        }
+    </style>
+</head>
+<body>
+    <!-- POPUP NEWSLETTER -->
+    <div class="newsletter-popup" id="newsletter-popup">
+        <div class="newsletter-modal">
+            <h2>🕯️ Non perderti nulla!</h2>
+            <p>Iscriviti alla nostra newsletter per scoprire le <span class="highlight">nuove uscite</span> e le <span class="highlight">limited edition</span> in esclusiva!</p>
+            
+            <div class="newsletter-form">
+                <input type="email" id="newsletter-email" placeholder="La tua email" required>
+                <input type="text" id="referral-code" placeholder="Codice referral (opzionale)">
+            </div>
+            
+            <p style="font-size: 0.85em; color: var(--primary-gold); font-weight: 600;">✨ Bonus: Invita un amico e ricevete ENTRAMBI il <strong>15% di sconto</strong> sul secondo articolo del prossimo acquisto!</p>
+            
+            <div class="newsletter-buttons">
+                <button class="btn-subscribe" onclick="subscribeNewsletter()">Iscriviti Ora</button>
+                <button class="btn-close-newsletter" onclick="closeNewsletter()">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-container">
+        <!-- SIDEBAR CON CONTATTI -->
+        <div class="left-decoration">
+            <div class="contact-section">
+                <div class="contact-item">
+                    <div class="contact-label">📞 Tel</div>
+                    <div class="contact-value">
+                        <a href="tel:+39123456789" style="color: inherit; text-decoration: none; cursor: pointer;">+39 123 456 789</a>
+                        <div style="font-size: 0.7em; margin-top: 4px;">
+                            <a href="https://wa.me/39123456789" target="_blank" style="color: var(--primary-gold); text-decoration: none;">WhatsApp</a> | 
+                            <a href="tel:+39123456789" style="color: var(--primary-gold); text-decoration: none;">Chiama</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-separator"></div>
+                <div class="contact-item">
+                    <div class="contact-label">✉️ Email</div>
+                    <div class="contact-value">
+                        <a href="mailto:matteocondorelli94@gmail.com" style="color: inherit; text-decoration: none;">matteocondorelli94@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-separator"></div>
+                <div class="contact-item">
+                    <div class="contact-label">📍 Indirizzo</div>
+                    <div class="contact-value">Via Roma 10<br>Milano, IT</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENUTO PRINCIPALE -->
+        <div class="content">
+            <header>
+                <div class="brand-name">LucePura</div>
+                <div class="brand-tagline">Candele Artigianali in Cera di Soia</div>
+            </header>
+
+            <main>
+                <div class="header-with-cart">
+                    <h2>✨ Le Nostre Essenze</h2>
+                    <button class="btn-cart" onclick="goToCheckout()" id="cart-btn">
+                        🛒 Vai al Carrello
+                        <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+                    </button>
+                </div>
+                
+                <!-- Contenitore notifiche -->
+                <div id="notification-container"></div>
+
+                <div class="ads-section" id="ads-container">
+                    <!-- Google AdSense -->
+                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+                            crossorigin="anonymous"></script>
+                    <!-- Horizontal Ad -->
+                    <ins class="adsbygoogle"
+                         style="display:block; width:100%; height:auto; min-height:280px;"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="horizontal"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+
+                <section id="product-gallery" class="gallery">
+                    <p style="text-align: center; width: 100%;">Caricamento dei prodotti...</p>
+                </section>
+            </main>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let quantityMap = {};
+        
+        // Aggiorna il badge del carrello
+        function updateCartBadge() {
+            const badge = document.getElementById('cart-badge');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            if (totalItems > 0) {
+                badge.innerText = totalItems;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        
+        // Mostra notifica popup
+        function showNotification(productName, quantity) {
+            const container = document.getElementById('notification-container');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification-popup';
+            notification.innerHTML = `
+                <div class="notification-header">
+                    <span class="notification-icon">✅</span>
+                    <span class="notification-title">Aggiunto al Carrello!</span>
+                </div>
+                <div class="notification-content">
+                    <strong>${productName}</strong> x${quantity}
+                </div>
+                <div class="notification-counter">
+                    🛒 Totale: ${totalItems} ${totalItems === 1 ? 'prodotto' : 'prodotti'}
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Rimuovi notifica dopo 3.5 secondi
+            setTimeout(() => {
+                notification.classList.add('fadeOut');
+                setTimeout(() => notification.remove(), 400);
+            }, 3500);
+        }
+
+        async function fetchProducts() {
+            const gallery = document.getElementById('product-gallery');
+            try {
+                // SALVA LE QUANTITÀ ATTUALI PRIMA DI RICARICARE
+                document.querySelectorAll('.qty-display').forEach(el => {
+                    quantityMap[el.id] = el.innerText;
+                });
+                
+                const response = await fetch('/api/products'); 
+                
+                if (!response.ok) {
+                    throw new Error(`Errore API: ${response.status}`);
+                }
+                
+                const products = await response.json();
+                gallery.innerHTML = ''; 
+                
+                if (products.length === 0) {
+                    gallery.innerHTML = '<p>Nessun prodotto trovato.</p>';
+                } else {
+                    products.forEach(p => {
+                        const disponibilita = parseInt(p.disponibilita) || 0;
+                        const imageUrl = p.immagine_filename ? `/images/${p.immagine_filename}` : 'https://via.placeholder.com/300x240?text=Candela';
+                        const prezzo = parseFloat(p.prezzo) || 0;
+
+                        const statusText = disponibilita > 0 
+                            ? `<span class="in-stock" id="disp-${p._id}">Disponibile (${disponibilita})</span>`
+                            : `<span class="out-of-stock">Esaurito</span>`;
+                            
+                        const card = document.createElement('div');
+                        card.className = 'product-card';
+                        const nomeSafe = p.nome.replace(/'/g, "\\'");
+                        card.innerHTML = `
+                            <img src="${imageUrl}" alt="${p.nome}" loading="lazy">
+                            <div class="product-info">
+                                <h3>${p.nome}</h3>
+                                <p class="profumo-text">Essenza: ${p.profumo || 'N.D.'}</p>
+                                <p class="price">€${prezzo.toFixed(2)}</p>
+                                <p>${statusText}</p>
+                                <div class="qty-controls">
+                                    <button class="qty-btn" onclick="decreaseProductQty('${p._id}', ${disponibilita})">−</button>
+                                    <span class="qty-display" id="qty-${p._id}">1</span>
+                                    <button class="qty-btn" onclick="addProductQty('${p._id}', ${disponibilita})">+</button>
+                                    <button class="btn-add-cart" onclick="addToCart('${p._id}', '${nomeSafe}', ${prezzo}, ${disponibilita})" ${disponibilita === 0 ? 'disabled' : ''}>Aggiungi</button>
+                                </div>
+                            </div>
+                        `;
+                        gallery.appendChild(card);
+                    });
+                    
+                    // RIPRISTINA LE QUANTITÀ SALVATE
+                    Object.keys(quantityMap).forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) {
+                            el.innerText = quantityMap[id];
+                        }
+                    });
+                }
+            } catch (error) {
+                gallery.innerHTML = `<p style="color: red; text-align: center; width: 100%;">Errore caricamento prodotti: ${error.message}</p>`;
+            }
+        }
+
+        function addProductQty(id, disponibilita) {
+            const qtyDisplay = document.getElementById(`qty-${id}`);
+            let currentQty = parseInt(qtyDisplay.innerText) || 1;
+            if (currentQty < disponibilita) {
+                currentQty += 1;
+                qtyDisplay.innerText = currentQty;
+            }
+        }
+
+        function decreaseProductQty(id, disponibilita) {
+            const qtyDisplay = document.getElementById(`qty-${id}`);
+            let currentQty = parseInt(qtyDisplay.innerText) || 1;
+            if (currentQty > 1) {
+                currentQty -= 1;
+                qtyDisplay.innerText = currentQty;
+            }
+        }
+
+        async function addToCart(id, nome, prezzo, disponibilita) {
+            if (!cart) cart = [];
+            const qtyDisplay = document.getElementById(`qty-${id}`);
+            const qtyToAdd = parseInt(qtyDisplay.innerText) || 1;
+            
+            if (qtyToAdd > disponibilita) {
+                alert('Non puoi aggiungere più di ' + disponibilita + ' di questo prodotto');
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                if (existingItem.qty + qtyToAdd > disponibilita) {
+                    alert('Nel carrello hai già ' + existingItem.qty + ' di questo prodotto. Max disponibile: ' + disponibilita);
+                    return;
+                }
+                existingItem.qty += qtyToAdd;
+            } else {
+                cart.push({ id, nome, prezzo, qty: qtyToAdd });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            fetch('/api/reserve-items', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: [{ id, qty: qtyToAdd }] })
+            }).catch(err => {});
+            
+            // Resetta la quantità nel form
+            qtyDisplay.innerText = "1";
+            
+            // Mostra notifica e aggiorna badge
+            showNotification(nome, qtyToAdd);
+            updateCartBadge();
+        }
+
+        function goToCheckout() {
+            if (!cart || cart.length === 0) {
+                alert('Carrello vuoto!');
+                return;
+            }
+            window.location.href = '/checkout';
+        }
+
+        // NEWSLETTER FUNCTIONS
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value.trim();
+            const referralCode = document.getElementById('referral-code').value.trim();
+            
+            if (!email) {
+                alert('Inserisci la tua email!');
+                return;
+            }
+            
+            fetch('/api/newsletter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, referralCode: referralCode || null })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    localStorage.setItem('newsletter-referral', data.referralCode);
+                    alert('✅ Iscrizione avvenuta! Controlla la tua email!');
+                    closeNewsletter();
+                } else {
+                    alert('❌ ' + data.error);
+                }
+            })
+            .catch(err => alert('Errore: ' + err.message));
+        }
+        
+        function closeNewsletter() {
+            document.getElementById('newsletter-popup').classList.remove('show');
+            localStorage.setItem('newsletter-popup-closed', 'true');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchProducts();
+            updateCartBadge(); // Mostra badge al caricamento
+            
+            // Mostra popup newsletter dopo 2s
+            setTimeout(() => {
+                if (!localStorage.getItem('newsletter-popup-closed')) {
+                    document.getElementById('newsletter-popup').classList.add('show');
+                }
+            }, 2000);
+            
+            // Sincronizzazione real-time: ricarica disponibilità ogni 5 secondi (ottimizzato)
+            setInterval(() => {
+                fetch('/api/products')
+                    .then(r => r.json())
+                    .then(products => {
+                        // Aggiorna solo i badge di disponibilità senza rifare tutto
+                        products.forEach(p => {
+                            const dispEl = document.getElementById(`disp-${p._id}`);
+                            if (dispEl && p.disponibilita > 0) {
+                                const currentText = dispEl.innerText;
+                                const newText = `Disponibile (${p.disponibilita})`;
+                                if (currentText !== newText) {
+                                    dispEl.innerText = newText;
+                                }
+                            } else if (dispEl && p.disponibilita === 0) {
+                                const parent = dispEl.parentElement;
+                                if (!parent.querySelector('.out-of-stock')) {
+                                    parent.innerHTML = '<span class="out-of-stock">Esaurito</span>';
+                                }
+                            }
+                        });
+                    })
+                    .catch(() => {});
+            }, 5000);
+        });
+        
+        // Animazione di aggiornamento
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.6; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Parallax naturale: background-attachment: fixed crea l'effetto dinamico automaticamente
+        // Nessun JavaScript necessario - il CSS gestisce tutto
+    </script>
+            </main>
+            <footer style="margin-top: 50px; padding: 30px; text-align: center; border-top: 2px solid var(--primary-gold); color: #999; font-size: 0.9em;">
+                <p>© 2025 LucePura - Candele Artigianali in Cera di Soia</p>
+                <div style="margin-top: 15px;">
+                    <a href="/privacy-policy" style="color: var(--terracotta); text-decoration: none; margin: 0 15px;">Privacy Policy</a> | 
+                    <a href="/terms" style="color: var(--terracotta); text-decoration: none; margin: 0 15px;">Termini e Condizioni</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
